@@ -1,0 +1,132 @@
+{
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -288
+      ],
+      "id": "41099f0d-c6cb-4080-8c6c-29de08f09dbe",
+      "name": "Déclanchement manuel"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "workflowId": {
+          "__rl": true,
+          "value": "VRYyHs5AS4Q4eHkO",
+          "mode": "list",
+          "cachedResultName": "Auto_CUK (#VRYyHs5AS4Q4eHkO)"
+        },
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-base.n8n",
+      "typeVersion": 1,
+      "position": [
+        256,
+        -192
+      ],
+      "id": "1e4bd7a5-dab2-4179-abf4-24f42e0fa2f3",
+      "name": "Get a workflow",
+      "credentials": {
+        "n8nApi": {
+          "id": "6z8rNTAc8gyWbWyP",
+          "name": "n8n account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "operation": "edit",
+        "owner": {
+          "__rl": true,
+          "value": "PyreCore",
+          "mode": "list",
+          "cachedResultName": "PyreCore",
+          "cachedResultUrl": "https://github.com/PyreCore"
+        },
+        "repository": {
+          "__rl": true,
+          "value": "n8n-project",
+          "mode": "list",
+          "cachedResultName": "n8n-project",
+          "cachedResultUrl": "https://github.com/PyreCore/n8n-project"
+        },
+        "filePath": "workflow/auto_cuk.json",
+        "fileContent": "={{ JSON.stringify($json, null, 2) }}",
+        "commitMessage": "=Sauvegarde Auto_CUK du {{ $now.toFormat('yyyy-MM-dd HH:mm') }}"
+      },
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        512,
+        -288
+      ],
+      "id": "00ec28c1-3408-49ff-b5d2-42408a229fdc",
+      "name": "Edit a file",
+      "webhookId": "d7095110-efa4-47ce-8e0e-a1d17a078a17",
+      "credentials": {
+        "githubApi": {
+          "id": "eaA2PytLJw4O2AAL",
+          "name": "GitHub account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const w = $input.item.json;\nconst nodes = (w.nodes || []).map(n => {\n  const { credentials, ...reste } = n;\n  return reste;\n});\nreturn {\n  json: {\n    name: w.name,\n    nodes,\n    connections: w.connections,\n    settings: w.settings || {},\n    pinData: {},\n  },\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        528,
+        -144
+      ],
+      "id": "ac66faab-935e-492b-9652-423200ff9cd5",
+      "name": "Code in JavaScript"
+    }
+  ],
+  "connections": {
+    "Déclanchement manuel": {
+      "main": [
+        [
+          {
+            "node": "Get a workflow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a workflow": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Edit a file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "941f0ca43705f50a3a01121870c709384e35dd28299a69170784ed2ae5e5b668"
+  }
+}
